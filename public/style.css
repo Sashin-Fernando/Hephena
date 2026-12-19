@@ -22,11 +22,13 @@ main,footer{position:relative;z-index:2}
 .quiet:hover{text-decoration-color:currentColor}
 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}
 
-#nav{position:fixed;z-index:4;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:12px max(20px,4vw)}
-#nav::before{content:"";position:absolute;inset:0 0 -26px;z-index:-1;background:linear-gradient(rgba(239,230,220,.96) 45%,rgba(239,230,220,0));opacity:var(--on,0);pointer-events:none}
+#nav{position:fixed;z-index:4;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:12px max(20px,4vw);color:#fff;background:linear-gradient(#94671a,#6a4508);box-shadow:0 1px 0 var(--lite),0 4px 22px rgba(94,62,12,.3)}
+#nav .pill{color:#fff;background:none;border-color:#fff;box-shadow:none}#nav .pill:hover{background:rgba(255,255,255,.16);filter:none}#nav :focus-visible{outline-color:#fff}
 #home{width:150px;height:44px}nav{display:flex;align-items:center;gap:26px;font-size:16px;font-weight:500}nav a:not(.pill){display:inline-flex;align-items:center;min-height:44px;text-decoration:none}nav a:not(.pill):hover{text-decoration:underline;text-underline-offset:.3em}
 #word{position:fixed;z-index:5;left:0;top:0;aspect-ratio:10/1;transform-origin:0 0;pointer-events:none;will-change:transform}
 #word i{position:absolute;top:0;height:100%;background:url(word.webp) no-repeat}
+/* white copy of the wordmark, shown once it sits on the gold bar */
+#word::after{content:"";position:absolute;inset:0;z-index:1;background:#fff;-webkit-mask:url(word.webp) 0 0/100% 100% no-repeat;mask:url(word.webp) 0 0/100% 100% no-repeat;opacity:var(--white,0)}
 
 #hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:84px 20px 40px;text-align:center}
 #slotHero{width:min(76vw,62svh,540px)}.slot{aspect-ratio:1310/1010}

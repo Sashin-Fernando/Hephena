@@ -94,7 +94,7 @@ function tick(now){
   // the wordmark settles into the navigation
   const a=rc(ws),b=rc(home),wt=still?(y>vh*.5?1:0):ss(.12,.62,y/vh),bw=b.w,ww=mix(a.w,bw,wt);
   word.style.width=a.w+'px';word.style.transform=`translate(${mix(a.l,b.l,wt)}px,${mix(a.t,b.y-bw/20,wt)}px) scale(${ww/a.w})`;
-  nav.style.setProperty('--on',ss(.3,.7,y/vh));
+  word.style.setProperty('--white',ss(.8,1,wt));
   if(vw<=760)for(const s of steps){const d=s.firstElementChild,r=d.getBoundingClientRect();d.style.setProperty('--o',clamp((r.top-vh*.4)/(vh*.11)))}else for(const s of steps)s.firstElementChild.style.removeProperty('--o');
   drawMarble(clamp(y/Math.max(1,E.scrollHeight-vh)));
   if(busy)requestAnimationFrame(tick);else go=false;
