@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hephena | Web design, graphic design and video editing</title>
+<meta name="description" content="Hephena. Websites, graphic design and video editing. Message me on WhatsApp or send an email to start your project.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hephena">
+<meta property="og:description" content="Where vision takes shape. Web design, graphic design and video editing.">
+<meta property="og:url" content="__SITE__/">
+<meta property="og:image" content="__SITE__/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#efe6dc">
+<link rel="preload" as="image" href="marble.webp">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="site">
+<canvas id="marble" aria-hidden="true"></canvas>
+<canvas id="gold" aria-hidden="true"></canvas>
+
+<header id="nav">
+  <a id="home" href="#top" aria-label="Hephena, back to top"></a>
+  <nav aria-label="Main"><a href="#services">Services</a><a href="#work">Work</a><a class="pill small" data-wa="Hi Hephena, I'd like to talk about a project." href="https://wa.me/94775822345" target="_blank" rel="noopener">WhatsApp</a></nav>
+</header>
+<div id="word" aria-hidden="true"></div>
+
+<main id="top">
+<section id="hero">
+  <div class="slot" id="slotHero"></div>
+  <h1><span class="sr">Hephena</span><span id="wordSlot"></span></h1>
+  <p class="tag">Where vision takes shape.</p>
+  <div class="acts"><a class="pill" data-wa="Hi Hephena, I'd like to talk about a project." href="https://wa.me/94775822345" target="_blank" rel="noopener">Message me on WhatsApp</a><a class="quiet" href="#work">See my work</a></div>
+</section>
+
+<section id="services" aria-label="Services">
+  <div class="stage"><div class="slot" id="slotStage"></div></div>
+  <div class="steps">
+    <article><div><h2>Web design and development</h2><p>Websites designed and built by the same pair of hands, made to feel right on every screen.</p><a class="quiet" data-wa="Hi Hephena, I'd like to talk about a website." href="https://wa.me/94775822345" target="_blank" rel="noopener">Ask about a website</a></div></article>
+    <article><div><h2>Graphic design</h2><p>Logos, posts and brand visuals that people recognise at a glance and remember afterwards.</p><a class="quiet" data-wa="Hi Hephena, I'd like to talk about graphic design." href="https://wa.me/94775822345" target="_blank" rel="noopener">Ask about a design</a></div></article>
+    <article><div><h2>Video editing</h2><p>Raw footage shaped into something people watch to the very end.</p><a class="quiet" data-wa="Hi Hephena, I'd like to talk about a video edit." href="https://wa.me/94775822345" target="_blank" rel="noopener">Ask about a video</a></div></article>
+  </div>
+</section>
+
+<section id="work">
+  <div class="head"><h2>Work</h2><div class="acts" id="bar" hidden><button class="quiet" id="out" type="button">Sign out</button><button class="pill small" id="add" type="button">Add work</button></div></div>
+  <div id="grid"></div>
+  <p id="none" hidden>New pieces are on their way. Message me on WhatsApp and I'll send you samples.</p>
+</section>
+
+<section id="contact">
+  <div class="slot" id="slotContact"></div>
+  <h2>Your vision. My creativity. One masterpiece.</h2>
+  <fieldset><legend>What do you need?</legend><div class="chips">
+    <label><input type="radio" name="need" id="need-web" value="a website"><span>Website</span></label>
+    <label><input type="radio" name="need" id="need-design" value="graphic design"><span>Graphic design</span></label>
+    <label><input type="radio" name="need" id="need-video" value="a video edit"><span>Video edit</span></label>
+    <label><input type="radio" name="need" id="need-else" value="a project" checked><span>Something else</span></label>
+  </div></fieldset>
+  <div class="ways">
+    <a class="pill big" id="goWa" href="https://wa.me/94775822345" target="_blank" rel="noopener"><b>WhatsApp</b><span>+94 77 58 22 345</span></a>
+    <a class="pill big line" id="goMail" href="mailto:sashinfernando5@gmail.com"><b>Email</b><span>sashinfernando5@gmail.com</span></a>
+  </div>
+  <p id="said" role="status"></p>
+</section>
+</main>
+<footer><span>Minimal. Bold. Timeless.</span><span>© 2026 Hephena</span></footer>
+
+<dialog id="view" aria-label="Work"><div class="shut"><button class="quiet" id="prev" type="button">Previous</button><button class="quiet" id="next" type="button">Next</button><button class="pill small" id="close" type="button">Close</button></div>
+  <div id="media"></div>
+  <div class="cap"><div><h3 id="vTitle"></h3><p id="vType"></p></div><div class="acts"><a class="quiet" id="vLink" target="_blank" rel="noopener" hidden>Open the project</a><a class="pill small" id="vAsk" target="_blank" rel="noopener">Ask for something like this</a></div></div>
+  <div class="own" id="own" hidden><button class="quiet" id="first" type="button">Move to front</button><button class="quiet" id="drop" type="button">Remove from my work</button><span id="ownSay" role="status"></span></div>
+</dialog>
+
+<dialog id="up" aria-labelledby="upT"><form id="upF">
+  <h3 id="upT">Add work</h3>
+  <label class="dropz" id="dz"><input type="file" id="files" accept="image/png,image/jpeg,image/webp,image/gif,video/mp4,video/webm" multiple><span id="dzT">Choose images or videos, or drop them here</span><small>JPG, PNG, WebP, GIF, MP4 or WebM, up to 200 MB each</small></label>
+  <div id="rows"></div>
+  <fieldset><legend>Type of work</legend><div class="chips">
+    <label><input type="radio" name="kind" id="kind-web" value="Web design and development"><span>Website</span></label>
+    <label><input type="radio" name="kind" id="kind-design" value="Graphic design" checked><span>Graphic design</span></label>
+    <label><input type="radio" name="kind" id="kind-video" value="Video editing"><span>Video edit</span></label>
+  </div></fieldset>
+  <label class="f">Link to the live project, if there is one<input type="url" id="link" placeholder="https://"></label>
+  <p id="upSay" role="status"></p>
+  <div class="acts"><button class="pill small" id="upGo" type="submit">Add to my work</button><button class="quiet" id="upNo" type="button">Cancel</button></div>
+</form></dialog>
+</div>
+<script src="shapes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

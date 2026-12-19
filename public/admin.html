@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sign in to Hephena</title>
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+<link rel="stylesheet" href="/style.css">
+<style>
+body{min-height:100svh;display:grid;place-items:center;padding:24px 20px;background:var(--stone) url(/marble.webp) center/cover fixed}
+form{width:min(100%,380px);text-align:center}form img{display:block;width:150px;height:auto;margin:auto}
+h1{margin:26px 0 22px;font-size:32px;font-weight:600;letter-spacing:-.025em;line-height:1.1}
+label{display:block;text-align:start;font-weight:500}
+input{display:block;width:100%;min-height:52px;margin:8px 0 16px;padding:0 16px;border:1.5px solid #b98a35;border-radius:14px;background:#fdf9f3;font-size:17px}
+.pill{width:100%}#say{min-height:3em;margin-top:14px;font-size:16px}
+</style>
+</head>
+<body>
+<form id="f"><img src="/emblem.webp" alt="Hephena" width="1310" height="1010">
+<h1>Sign in to add work</h1>
+<label for="p">Password</label><input id="p" type="password" autocomplete="current-password" required autofocus>
+<button class="pill" id="go" type="submit">Sign in</button><p id="say" role="alert"></p>
+<a class="quiet" href="/">Back to the site</a></form>
+<script>
+{const $=i=>document.getElementById(i);
+$('f').addEventListener('submit',async e=>{e.preventDefault();$('go').disabled=true;$('say').textContent='';
+  try{const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('p').value})});
+    const d=await r.json().catch(()=>({}));
+    if(r.ok){try{localStorage.setItem('hephena-owner','1')}catch{}location.href='/#work';return}
+    $('say').textContent=d.error||"Sign-in didn't work. Try again."}
+  catch{$('say').textContent="Couldn't reach the site. Check your connection and try again."}
+  $('go').disabled=false;$('p').select()})}
+</script>
+</body>
+</html>
